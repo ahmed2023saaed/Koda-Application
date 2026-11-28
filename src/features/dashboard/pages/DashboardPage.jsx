@@ -35,16 +35,20 @@ function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className={`rounded-3xl border p-6 ${th.hero}`}>
-        <p className={`text-sm uppercase tracking-[0.35em] ${th.eyebrow}`}>Admin overview</p>
-        <h2 className={`mt-2 text-2xl font-semibold ${th.title}`}>Real-time commerce health</h2>
-        <p className={`mt-2 ${th.muted}`}>
+    <div className="min-w-0 space-y-4 sm:space-y-6">
+      <div className={`rounded-3xl border p-4 sm:p-6 ${th.hero}`}>
+        <p className={`text-xs uppercase tracking-[0.35em] sm:text-sm ${th.eyebrow}`}>
+          Admin overview
+        </p>
+        <h2 className={`mt-2 text-xl font-semibold sm:text-2xl ${th.title}`}>
+          Real-time commerce health
+        </h2>
+        <p className={`mt-2 text-sm sm:text-base ${th.muted}`}>
           Monitor your storefront with AI-style clarity and live API metrics.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
         {stats.map((s, i) => (
           <StatCard
             key={s.label}
@@ -58,7 +62,7 @@ function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-4 sm:gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <OrderStatusPanel counts={orderStatus} />
         <TopProducts products={topProducts} />
       </div>
