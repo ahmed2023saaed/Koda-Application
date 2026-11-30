@@ -2,7 +2,7 @@
 import { NavLink } from "react-router-dom";
 // import { useTheme } from "../../contexts/themeContext";
 
-export default function Sidebar({ isDarkMode, open, onClose }) {
+export default function Sidebar({ isDarkMode }) {
   // const { isDarkMode } = useTheme();
   const navItems = [
     {
@@ -88,19 +88,15 @@ export default function Sidebar({ isDarkMode, open, onClose }) {
     "flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors duration-200";
 
   return (
-    <>
-    {open && <div className="fixed top-16 inset-x-0 bottom-0 z-[55] bg-black/20 lg:hidden" onClick={onClose} />}
     <aside
-  className={`fixed top-16 bottom-0 left-0 z-[60] w-72 flex flex-col border-r transition-transform duration-300 lg:static lg:z-auto lg:translate-x-0 lg:min-h-screen ${
-    open ? "translate-x-0" : "-translate-x-full"
-  } ${
-    isDarkMode
-      ? "bg-[#050817]/70 backdrop-blur-[2px] lg:bg-[#050817] lg:backdrop-blur-none border-gray-800/60 text-white"
-      : "bg-white/70 backdrop-blur-[2px] lg:bg-white lg:backdrop-blur-none border-gray-200 text-gray-900"
-  }`}
->
+      className={`w-72 min-h-screen flex flex-col border-r transition-colors duration-300 ${
+        isDarkMode
+          ? "bg-[#050817] border-gray-800/60 text-white"
+          : "bg-white border-gray-200 text-gray-900"
+      }`}
+    >
       {/* Header */}
-      <div className="hidden lg:block px-3.5 pt-3.5 pb-1">
+      <div className="px-3.5 pt-3.5 pb-1">
         <span className="block text-[10px] tracking-[0.3em] text-cyan-400 font-bold uppercase">
           COMMERCE
         </span>
@@ -119,7 +115,6 @@ export default function Sidebar({ isDarkMode, open, onClose }) {
           <NavLink
             key={to}
             to={to}
-            onClick={onClose}
             end={to === "/products"}
             className={({ isActive }) =>
               `${baseClass} ${
@@ -149,6 +144,5 @@ export default function Sidebar({ isDarkMode, open, onClose }) {
         </div>
       </div>
     </aside>
-    </>
   );
 }
