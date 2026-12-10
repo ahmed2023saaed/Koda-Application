@@ -147,10 +147,8 @@ export default function Sidebar({
       ),
     },
   ];
-
   const baseClass =
     "flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors duration-200";
-
   return (
     <>
       {/* Dark overlay behind the drawer (mobile only) */}
