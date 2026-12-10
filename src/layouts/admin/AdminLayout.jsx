@@ -70,7 +70,7 @@ export function AdminLayout() {
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       {/* Sidebar */}
-      <Sidebar isDarkMode={isDarkMode} open={open} onClose={() => setOpen(false)} />
+      <Sidebar isDarkMode={isDarkMode} isOpen={open} onClose={() => setOpen(false)} />
 
       {/* Main area */}
       <div className="flex flex-1 flex-col overflow-hidden">
