@@ -211,7 +211,6 @@ ${isOpen ? "translate-x-0" : "-translate-x-full"}
             </NavLink>
           ))}
         </nav>
-
         {/* LIVE Status */}
         <div className="p-3.5 mt-auto">
           <div className="mr-1 rounded-3xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 px-3 py-5 text-white">
